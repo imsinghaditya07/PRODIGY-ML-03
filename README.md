@@ -1,44 +1,42 @@
-# Prodigy-ML-03
-# Dogs vs Cats Image Classification (SVM)
+# Prodigy ML – Task 3  
+## Dogs vs Cats Image Classification using SVM
 
-!pip install opendatasets
+This project is part of my **Machine Learning Internship at Prodigy InfoTech**.  
+In this task, I built a **binary image classification model** to classify **Dogs vs Cats** using **Support Vector Machine (SVM)**.
 
-import opendatasets as od
-import numpy as np
-import cv2, os, warnings
-from sklearn.model_selection import train_test_split
-from sklearn import svm
+### Objective
+To classify pet images into **Dog** or **Cat** by:
+- Loading & preprocessing Kaggle dataset
+- Converting images into numeric feature vectors
+- Training an **SVM classifier**
+- Evaluating the model performance
 
-warnings.filterwarnings("ignore")
+###  Tech Stack & Libraries Used
 
-# Download dataset
-od.download("https://www.kaggle.com/datasets/chetankv/dogs-cats-images?resource=download&select=dataset")
+| Area | Tools |
+|------|-------|
+| Programming | Python |
+| Image Handling | OpenCV (cv2) |
+| Data Source | Kaggle Dataset |
+| ML Model | Support Vector Machine (SVM) |
+| Dataset Loader | opendatasets |
+| Tools | NumPy, Scikit-Learn |
 
-# Paths
-train_dir = "dogs-cats-images/dataset/training_set/"
-categories = ["cats", "dogs"]
+---
 
-# Load and preprocess data
-data = []
-for category in categories:
-    path = os.path.join(train_dir, category)
-    label = categories.index(category)
-    for img in os.listdir(path):
-        imgpath = os.path.join(path, img)
-        img_gray = cv2.imread(imgpath, 0)
-        img_resized = cv2.resize(img_gray, (50, 50))
-        img_flat = img_resized.flatten()
-        data.append([img_flat, label])
+### 📂 Dataset  
+📌 **Kaggle Dataset:** Dogs vs Cats Images  
+🔗 Source: https://www.kaggle.com/datasets/chetankv/dogs-cats-images
 
-# Split into features & labels
-features = [d[0] for d in data]
-labels   = [d[1] for d in data]
+The dataset contains:
+- **Training Images**
+- Two categories: `cats` and `dogs`
 
-# Train-test split
-X_train, X_test, y_train, y_test = train_test_split(
-    features, labels, test_size=0.20, random_state=77
-)
+---
 
+### 🔧 Model Workflow
+
+```python
 # Train SVM model
 model = svm.SVC(C=1, kernel='poly', gamma='auto')
 model.fit(X_train, y_train)
